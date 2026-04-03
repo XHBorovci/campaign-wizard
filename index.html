@@ -7,7 +7,7 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; }
-        .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
         .wizard { background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 40px; }
         .header { margin-bottom: 30px; border-bottom: 2px solid #e0e0e0; padding-bottom: 20px; }
         .header h1 { color: #1877f2; font-size: 28px; margin-bottom: 10px; }
@@ -40,6 +40,38 @@
         .setup-steps { background: #fff3cd; padding: 20px; border-radius: 8px; border-left: 4px solid #ffc107; margin-top: 20px; }
         .setup-steps h4 { color: #856404; margin-bottom: 10px; }
         .setup-steps ol { margin-left: 20px; }
+
+        /* Upload styles */
+        .upload-area { border: 2px dashed #1877f2; border-radius: 8px; padding: 30px; text-align: center; background: #f0f7ff; margin: 15px 0; cursor: pointer; transition: all 0.3s; }
+        .upload-area:hover { background: #e0eeff; border-color: #0a66c2; }
+        .upload-area.dragging { background: #e0eeff; border-color: #0a66c2; }
+        .upload-icon { font-size: 40px; margin-bottom: 10px; }
+        .upload-text { color: #1877f2; font-weight: 500; margin-bottom: 5px; }
+        .upload-subtext { color: #666; font-size: 13px; }
+        #fileInput { display: none; }
+        .preview-container { margin: 20px 0; text-align: center; }
+        .preview-img { max-width: 100%; max-height: 300px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .preview-label { font-size: 12px; color: #666; margin-top: 8px; }
+
+        /* Expert advice styles */
+        .advice-card { background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; margin-bottom: 15px; cursor: pointer; transition: all 0.3s; }
+        .advice-card:hover { border-color: #1877f2; box-shadow: 0 2px 8px rgba(24, 119, 242, 0.15); }
+        .advice-card.selected { border-color: #1877f2; background: #f0f7ff; }
+        .advice-title { font-weight: 600; color: #333; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+        .advice-icon { font-size: 18px; }
+        .advice-description { font-size: 13px; color: #666; line-height: 1.5; }
+        .advice-bestfor { font-size: 12px; color: #1877f2; font-weight: 500; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e0e0e0; }
+
+        /* Modal styles */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
+        .modal.active { display: flex; align-items: center; justify-content: center; }
+        .modal-content { background-color: white; padding: 30px; border-radius: 12px; max-width: 500px; max-height: 80vh; overflow-y: auto; box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+        .modal-close { float: right; font-size: 24px; font-weight: bold; color: #999; cursor: pointer; }
+        .modal-close:hover { color: #333; }
+        .modal h3 { color: #1877f2; margin-bottom: 15px; }
+        .modal p { line-height: 1.6; margin-bottom: 12px; color: #333; }
+        .modal ul { margin-left: 20px; color: #333; }
+        .modal li { margin-bottom: 8px; line-height: 1.5; }
     </style>
 </head>
 <body>
@@ -57,8 +89,20 @@
             </div>
 
             <div class="step-content">
+                <!-- Step 1: Post Upload & Type -->
                 <div class="step active" id="step-0">
-                    <h2>What type of post are you promoting?</h2>
+                    <h2>Upload your post (image or reel)</h2>
+                    <div class="option-group">
+                        <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                            <div class="upload-icon">📸</div>
+                            <div class="upload-text">Click to upload or drag and drop</div>
+                            <div class="upload-subtext">PNG, JPG, MP4, or MOV (Max 50MB)</div>
+                        </div>
+                        <input type="file" id="fileInput" accept="image/*,video/*" onchange="handleFileUpload(event)">
+                        <div id="previewContainer" class="preview-container"></div>
+                    </div>
+
+                    <h2 style="margin-top: 30px;">What type of post are you promoting?</h2>
                     <div class="option-group">
                         <div class="btn-group">
                             <button class="btn-option" onclick="selectOption(0, 'product')">Product/Service</button>
@@ -72,21 +116,50 @@
                     <textarea class="textarea-custom" id="step0-custom" placeholder="Additional details (optional)..."></textarea>
                 </div>
 
+                <!-- Step 2: Campaign Goal with Expert Advice -->
                 <div class="step" id="step-1">
-                    <h2>What's your primary campaign goal?</h2>
+                    <h2>What's your primary campaign goal? (Expert Selection Guide)</h2>
                     <div class="option-group">
-                        <div class="btn-group">
-                            <button class="btn-option" onclick="selectOption(1, 'awareness')">Awareness</button>
-                            <button class="btn-option" onclick="selectOption(1, 'traffic')">Traffic</button>
-                            <button class="btn-option" onclick="selectOption(1, 'engagement')">Engagement</button>
-                            <button class="btn-option" onclick="selectOption(1, 'leads')">Leads</button>
-                            <button class="btn-option" onclick="selectOption(1, 'conversion')">Conversions</button>
-                            <button class="btn-option" onclick="selectOption(1, 'app')">App Installs</button>
+                        <div class="advice-card" onclick="selectAdvice(1, 'awareness')">
+                            <div class="advice-title"><span class="advice-icon">👁️</span>Brand Awareness</div>
+                            <div class="advice-description">Get your content in front of as many people as possible. Lower cost per impression.</div>
+                            <div class="advice-bestfor">✓ Best for: New products, brand launches, building reputation</div>
+                        </div>
+
+                        <div class="advice-card" onclick="selectAdvice(1, 'traffic')">
+                            <div class="advice-title"><span class="advice-icon">🔗</span>Website Traffic</div>
+                            <div class="advice-description">Drive clicks to your website, landing page, or blog. Optimized for click-through rate.</div>
+                            <div class="advice-bestfor">✓ Best for: Blog posts, articles, driving website visitors</div>
+                        </div>
+
+                        <div class="advice-card" onclick="selectAdvice(1, 'engagement')">
+                            <div class="advice-title"><span class="advice-icon">💬</span>Engagement</div>
+                            <div class="advice-description">Maximize likes, comments, shares on your post. Build community and reach through social signals.</div>
+                            <div class="advice-bestfor">✓ Best for: Community building, viral content, audience interaction</div>
+                        </div>
+
+                        <div class="advice-card" onclick="selectAdvice(1, 'leads')">
+                            <div class="advice-title"><span class="advice-icon">📋</span>Lead Generation</div>
+                            <div class="advice-description">Collect contact info (email, phone) without users leaving Meta. Uses forms or callbacks.</div>
+                            <div class="advice-bestfor">✓ Best for: Email signups, consultations, demo requests, surveys</div>
+                        </div>
+
+                        <div class="advice-card" onclick="selectAdvice(1, 'conversion')">
+                            <div class="advice-title"><span class="advice-icon">🛒</span>Conversions/Sales</div>
+                            <div class="advice-description">Drive purchases or high-intent actions on your website. Requires tracking pixel setup.</div>
+                            <div class="advice-bestfor">✓ Best for: E-commerce, selling products, booking appointments, purchases</div>
+                        </div>
+
+                        <div class="advice-card" onclick="selectAdvice(1, 'app')">
+                            <div class="advice-title"><span class="advice-icon">📱</span>App Installs</div>
+                            <div class="advice-description">Drive app installs on iOS/Android. Optimized for app store conversion.</div>
+                            <div class="advice-bestfor">✓ Best for: Mobile app promotion, user acquisition</div>
                         </div>
                     </div>
-                    <input type="text" class="input-custom" id="step1-custom" placeholder="Specific KPI (optional)...">
+                    <input type="text" class="input-custom" id="step1-custom" placeholder="Your specific KPI or goal (optional)...">
                 </div>
 
+                <!-- Step 3: Target Audience -->
                 <div class="step" id="step-2">
                     <h2>Who is your target audience?</h2>
                     <div class="option-group">
@@ -100,9 +173,10 @@
                         </div>
                     </div>
                     <input type="text" class="input-custom" id="step2-location" placeholder="Location (country/city)...">
-                    <textarea class="textarea-custom" id="step2-interests" placeholder="Interests/keywords..."></textarea>
+                    <textarea class="textarea-custom" id="step2-interests" placeholder="Interests/keywords (e.g., fitness, tech, fashion)..."></textarea>
                 </div>
 
+                <!-- Step 4: Budget & Timeline -->
                 <div class="step" id="step-3">
                     <h2>Budget & Timeline</h2>
                     <div class="option-group">
@@ -124,6 +198,7 @@
                     </div>
                 </div>
 
+                <!-- Step 5: Review & Results -->
                 <div class="step" id="step-4">
                     <h2>Campaign Plan Summary</h2>
                     <div id="summary" style="margin-bottom: 20px;"></div>
@@ -145,9 +220,88 @@
         </div>
     </div>
 
+    <div id="adviceModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeAdviceModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
     <script>
         let currentStep = 0;
         const answers = [{}, {}, {}, {}, {}];
+
+        const adviceDetails = {
+            awareness: {
+                title: 'Brand Awareness',
+                description: 'Maximize the number of people who see your content.',
+                uses: ['New product launches', 'Building brand recognition', 'Introducing your business to new markets', 'Creating buzz for a campaign'],
+                pricing: 'Lowest cost-per-impression (CPM)',
+                expectation: 'High reach, but lower immediate conversions',
+                tips: ['Use eye-catching visuals', 'Keep message simple and memorable', 'Target broad audiences to maximize reach']
+            },
+            traffic: {
+                title: 'Website Traffic',
+                description: 'Drive clicks to your website, landing page, or blog.',
+                uses: ['Blog articles', 'Website traffic growth', 'Newsletter signups', 'Content promotion'],
+                pricing: 'Cost-per-click (CPC) model',
+                expectation: 'Moderate reach with focus on clickthrough rate',
+                tips: ['Write compelling ad copy', 'Use clear call-to-action (CTA)', 'Ensure landing page is mobile-friendly']
+            },
+            engagement: {
+                title: 'Engagement',
+                description: 'Boost likes, comments, shares, and saves on your posts.',
+                uses: ['Community building', 'Content virality', 'Audience interaction', 'Growing organic reach'],
+                pricing: 'Cost-per-engagement model',
+                expectation: 'Strong social signals that improve organic reach',
+                tips: ['Ask questions in ad copy', 'Use video content', 'Engage with comments immediately']
+            },
+            leads: {
+                title: 'Lead Generation',
+                description: 'Collect contact information without users leaving Meta.',
+                uses: ['Email list building', 'Consultation requests', 'Demo signups', 'Survey responses'],
+                pricing: 'Cost-per-lead (CPL) varies',
+                expectation: 'Quality leads directly in your CRM',
+                tips: ['Keep forms short (3-5 fields)', 'Offer clear value in the ad', 'Use instant forms for better conversion']
+            },
+            conversion: {
+                title: 'Conversions/Sales',
+                description: 'Drive purchases and high-intent actions on your website.',
+                uses: ['E-commerce sales', 'Booking appointments', 'Service purchases', 'Event registrations'],
+                pricing: 'Cost-per-conversion (CPC/ROAS tracking)',
+                expectation: 'Direct ROI measurement with pixel tracking',
+                tips: ['Install Meta pixel on website', 'Use retargeting for past visitors', 'Test multiple product/offers']
+            },
+            app: {
+                title: 'App Installs',
+                description: 'Drive app installations on iOS and Android.',
+                uses: ['Mobile app launches', 'Increasing user base', 'In-app purchases', 'App engagement'],
+                pricing: 'Cost-per-install (CPI) varies by platform',
+                expectation: 'Focus on quality installs',
+                tips: ['Use app preview videos', 'Target users who are likely to use your app type', 'Consider deep links to app features']
+            }
+        };
+
+        function handleFileUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const container = document.getElementById('previewContainer');
+                const isVideo = file.type.startsWith('video/');
+                
+                if (isVideo) {
+                    container.innerHTML = `<video class="preview-img" controls><source src="${event.target.result}" type="${file.type}"></video><div class="preview-label">Reel/Video uploaded: ${file.name}</div>`;
+                } else {
+                    container.innerHTML = `<img class="preview-img" src="${event.target.result}"><div class="preview-label">Image uploaded: ${file.name}</div>`;
+                }
+                
+                answers[0].file = file;
+                answers[0].preview = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
 
         function selectOption(step, value) {
             answers[step].main = value;
@@ -155,8 +309,37 @@
             event.target.classList.add('selected');
         }
 
+        function selectAdvice(step, value) {
+            answers[step].main = value;
+            document.querySelectorAll(`#step-${step} .advice-card`).forEach(card => card.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+        }
+
+        function openAdviceModal(goal) {
+            const modal = document.getElementById('adviceModal');
+            const advice = adviceDetails[goal];
+            let html = `<h3>${advice.title}</h3>`;
+            html += `<p><strong>What it does:</strong> ${advice.description}</p>`;
+            html += `<p><strong>Best for:</strong><ul>`;
+            advice.uses.forEach(use => html += `<li>${use}</li>`);
+            html += `</ul></p>`;
+            html += `<p><strong>Pricing Model:</strong> ${advice.pricing}</p>`;
+            html += `<p><strong>Expected Results:</strong> ${advice.expectation}</p>`;
+            html += `<p><strong>Pro Tips:</strong><ul>`;
+            advice.tips.forEach(tip => html += `<li>${tip}</li>`);
+            html += `</ul></p>`;
+            document.getElementById('modalBody').innerHTML = html;
+            modal.classList.add('active');
+        }
+
+        function closeAdviceModal() {
+            document.getElementById('adviceModal').classList.remove('active');
+        }
+
         function nextStep() {
-            if (currentStep === 0) answers[0].custom = document.getElementById('step0-custom').value;
+            if (currentStep === 0) {
+                answers[0].custom = document.getElementById('step0-custom').value;
+            }
             if (currentStep === 1) answers[1].custom = document.getElementById('step1-custom').value;
             if (currentStep === 2) {
                 answers[2].location = document.getElementById('step2-location').value;
@@ -220,7 +403,7 @@
 
         function generateRecommendations(postType, goal, budgetType) {
             let text = `<p><strong>Recommended Placements:</strong> Facebook, Instagram, Audience Network</p>`;
-            text += `<p><strong>Bid Strategy:</strong> ${budgetType === 'daily' ? 'Automatic bidding' : 'Cost cap bidding'}</p>`;
+            text += `<p><strong>Bid Strategy:</strong> ${budgetType === 'daily' ? 'Automatic bidding (recommended for beginners)' : 'Cost cap bidding'}</p>`;
             text += `<p><strong>Expected CTR:</strong> 1-3%</p>`;
 
             const steps = `
@@ -232,15 +415,35 @@
                         <li>Budget: $${answers[3].budget || 50} (${budgetType})</li>
                         <li>Target: Age ${answers[2].main || '18+'}, ${answers[2].location || 'Your region'}</li>
                         <li>Interests: ${answers[2].interests || 'Relevant keywords'}</li>
+                        <li>Placements: Facebook, Instagram, Audience Network</li>
                     </ul>
                 </li>
-                <li>Create ad creative (image/video)</li>
-                <li>Add ad copy and CTA button</li>
-                <li>Review and publish</li>
+                <li>Upload your creative (image/video you selected)</li>
+                <li>Add compelling ad copy and call-to-action button</li>
+                <li>Review campaign and click <strong>"Publish"</strong></li>
             `;
 
             return { text, steps };
         }
+
+        // Allow drag and drop
+        const uploadArea = document.querySelector('.upload-area');
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragging');
+        });
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragging');
+        });
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragging');
+            const files = e.dataTransfer.files;
+            if (files.length) {
+                document.getElementById('fileInput').files = files;
+                handleFileUpload({ target: { files } });
+            }
+        });
 
         updateNavButtons();
     </script>
