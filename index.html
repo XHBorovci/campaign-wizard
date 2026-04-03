@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Ads Campaign Wizard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+        .wizard { background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 40px; }
+        .header { margin-bottom: 30px; border-bottom: 2px solid #e0e0e0; padding-bottom: 20px; }
+        .header h1 { color: #1877f2; font-size: 28px; margin-bottom: 10px; }
+        .step-indicator { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; font-size: 12px; color: #666; }
+        .step-dot { display: inline-block; width: 32px; height: 32px; border-radius: 50%; background: #e0e0e0; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .step-dot.active { background: #1877f2; color: white; }
+        .step-dot.complete { background: #31a24c; color: white; }
+        .step-content { margin: 30px 0; }
+        .step { display: none; }
+        .step.active { display: block; animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .step h2 { font-size: 22px; color: #333; margin-bottom: 20px; }
+        .option-group { margin-bottom: 20px; }
+        .option-label { display: block; margin-bottom: 8px; font-weight: 500; color: #333; }
+        .btn-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+        .btn-option { padding: 12px 16px; border: 2px solid #ddd; border-radius: 8px; background: white; cursor: pointer; font-size: 14px; transition: all 0.3s; text-align: center; }
+        .btn-option:hover { border-color: #1877f2; background: #f0f7ff; }
+        .btn-option.selected { border-color: #1877f2; background: #1877f2; color: white; }
+        .input-custom, .textarea-custom { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 14px; margin-top: 8px; }
+        .input-custom:focus, .textarea-custom:focus { outline: none; border-color: #1877f2; }
+        .textarea-custom { min-height: 100px; resize: vertical; font-family: inherit; }
+        .nav-buttons { display: flex; gap: 10px; margin-top: 30px; }
+        .btn { padding: 12px 24px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .btn-primary { background: #1877f2; color: white; }
+        .btn-primary:hover { background: #0a66c2; }
+        .btn-secondary { background: #e0e0e0; color: #333; }
+        .btn-secondary:hover { background: #d0d0d0; }
+        .results { background: #f0f7ff; padding: 20px; border-radius: 8px; border-left: 4px solid #1877f2; margin-top: 20px; }
+        .results h3 { color: #1877f2; margin-bottom: 12px; }
+        .setup-steps { background: #fff3cd; padding: 20px; border-radius: 8px; border-left: 4px solid #ffc107; margin-top: 20px; }
+        .setup-steps h4 { color: #856404; margin-bottom: 10px; }
+        .setup-steps ol { margin-left: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="wizard">
+            <div class="header">
+                <h1>Meta Ads Campaign Wizard</h1>
+                <div class="step-indicator">
+                    <div class="step-dot active" id="dot-0">1</div>
+                    <div class="step-dot" id="dot-1">2</div>
+                    <div class="step-dot" id="dot-2">3</div>
+                    <div class="step-dot" id="dot-3">4</div>
+                    <div class="step-dot" id="dot-4">5</div>
+                </div>
+            </div>
+
+            <div class="step-content">
+                <div class="step active" id="step-0">
+                    <h2>What type of post are you promoting?</h2>
+                    <div class="option-group">
+                        <div class="btn-group">
+                            <button class="btn-option" onclick="selectOption(0, 'product')">Product/Service</button>
+                            <button class="btn-option" onclick="selectOption(0, 'blog')">Blog/Article</button>
+                            <button class="btn-option" onclick="selectOption(0, 'event')">Event</button>
+                            <button class="btn-option" onclick="selectOption(0, 'video')">Video</button>
+                            <button class="btn-option" onclick="selectOption(0, 'download')">Download</button>
+                            <button class="btn-option" onclick="selectOption(0, 'other')">Other</button>
+                        </div>
+                    </div>
+                    <textarea class="textarea-custom" id="step0-custom" placeholder="Additional details (optional)..."></textarea>
+                </div>
+
+                <div class="step" id="step-1">
+                    <h2>What's your primary campaign goal?</h2>
+                    <div class="option-group">
+                        <div class="btn-group">
+                            <button class="btn-option" onclick="selectOption(1, 'awareness')">Awareness</button>
+                            <button class="btn-option" onclick="selectOption(1, 'traffic')">Traffic</button>
+                            <button class="btn-option" onclick="selectOption(1, 'engagement')">Engagement</button>
+                            <button class="btn-option" onclick="selectOption(1, 'leads')">Leads</button>
+                            <button class="btn-option" onclick="selectOption(1, 'conversion')">Conversions</button>
+                            <button class="btn-option" onclick="selectOption(1, 'app')">App Installs</button>
+                        </div>
+                    </div>
+                    <input type="text" class="input-custom" id="step1-custom" placeholder="Specific KPI (optional)...">
+                </div>
+
+                <div class="step" id="step-2">
+                    <h2>Who is your target audience?</h2>
+                    <div class="option-group">
+                        <label>Age range:</label>
+                        <div class="btn-group">
+                            <button class="btn-option" onclick="selectOption(2, '18-24')">18-24</button>
+                            <button class="btn-option" onclick="selectOption(2, '25-34')">25-34</button>
+                            <button class="btn-option" onclick="selectOption(2, '35-44')">35-44</button>
+                            <button class="btn-option" onclick="selectOption(2, '45-54')">45-54</button>
+                            <button class="btn-option" onclick="selectOption(2, '55+')">55+</button>
+                        </div>
+                    </div>
+                    <input type="text" class="input-custom" id="step2-location" placeholder="Location (country/city)...">
+                    <textarea class="textarea-custom" id="step2-interests" placeholder="Interests/keywords..."></textarea>
+                </div>
+
+                <div class="step" id="step-3">
+                    <h2>Budget & Timeline</h2>
+                    <div class="option-group">
+                        <label>Budget type:</label>
+                        <div class="btn-group">
+                            <button class="btn-option" onclick="selectOption(3, 'daily')">Daily</button>
+                            <button class="btn-option" onclick="selectOption(3, 'lifetime')">Lifetime</button>
+                        </div>
+                    </div>
+                    <input type="number" class="input-custom" id="step3-budget" placeholder="Budget amount (USD)...">
+                    <div class="option-group">
+                        <label>Duration:</label>
+                        <div class="btn-group">
+                            <button class="btn-option" onclick="selectOption(3, '1w')">1 Week</button>
+                            <button class="btn-option" onclick="selectOption(3, '2w')">2 Weeks</button>
+                            <button class="btn-option" onclick="selectOption(3, '1m')">1 Month</button>
+                            <button class="btn-option" onclick="selectOption(3, 'ongoing')">Ongoing</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step" id="step-4">
+                    <h2>Campaign Plan Summary</h2>
+                    <div id="summary" style="margin-bottom: 20px;"></div>
+                    <div class="results">
+                        <h3>📊 Campaign Recommendation</h3>
+                        <div id="recommendation"></div>
+                    </div>
+                    <div class="setup-steps">
+                        <h4>🎯 Next Steps in Meta Ads Manager</h4>
+                        <ol id="setupSteps"></ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="previousStep()" id="btn-prev" style="display:none">← Previous</button>
+                <button class="btn btn-primary" onclick="nextStep()" id="btn-next">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 0;
+        const answers = [{}, {}, {}, {}, {}];
+
+        function selectOption(step, value) {
+            answers[step].main = value;
+            document.querySelectorAll(`#step-${step} .btn-option`).forEach(btn => btn.classList.remove('selected'));
+            event.target.classList.add('selected');
+        }
+
+        function nextStep() {
+            if (currentStep === 0) answers[0].custom = document.getElementById('step0-custom').value;
+            if (currentStep === 1) answers[1].custom = document.getElementById('step1-custom').value;
+            if (currentStep === 2) {
+                answers[2].location = document.getElementById('step2-location').value;
+                answers[2].interests = document.getElementById('step2-interests').value;
+            }
+            if (currentStep === 3) answers[3].budget = document.getElementById('step3-budget').value;
+
+            if (currentStep === 4) return;
+            if (!answers[currentStep].main && currentStep < 4) {
+                alert('Please select an option to continue');
+                return;
+            }
+
+            document.getElementById(`step-${currentStep}`).classList.remove('active');
+            document.getElementById(`dot-${currentStep}`).classList.add('complete');
+            currentStep++;
+            document.getElementById(`step-${currentStep}`).classList.add('active');
+            document.getElementById(`dot-${currentStep}`).classList.add('active');
+            updateNavButtons();
+            if (currentStep === 4) generateResults();
+        }
+
+        function previousStep() {
+            if (currentStep === 0) return;
+            document.getElementById(`step-${currentStep}`).classList.remove('active');
+            document.getElementById(`dot-${currentStep}`).classList.remove('active');
+            document.getElementById(`dot-${currentStep}`).classList.remove('complete');
+            currentStep--;
+            document.getElementById(`step-${currentStep}`).classList.add('active');
+            updateNavButtons();
+        }
+
+        function updateNavButtons() {
+            document.getElementById('btn-prev').style.display = currentStep === 0 ? 'none' : 'block';
+            document.getElementById('btn-next').textContent = currentStep === 4 ? 'Done ✓' : 'Next →';
+        }
+
+        function generateResults() {
+            const postType = answers[0].main || 'Not selected';
+            const goal = answers[1].main || 'Not selected';
+            const age = answers[2].main || 'Not selected';
+            const location = answers[2].location || 'Not specified';
+            const interests = answers[2].interests || 'Not specified';
+            const budgetType = answers[3].main || 'Not selected';
+            const budget = answers[3].budget || '0';
+
+            const summaryHtml = `
+                <p><strong>Post Type:</strong> ${postType}</p>
+                <p><strong>Goal:</strong> ${goal}</p>
+                <p><strong>Age Range:</strong> ${age}</p>
+                <p><strong>Location:</strong> ${location}</p>
+                <p><strong>Interests:</strong> ${interests}</p>
+                <p><strong>Budget:</strong> $${budget} (${budgetType})</p>
+            `;
+            document.getElementById('summary').innerHTML = summaryHtml;
+
+            const recommendations = generateRecommendations(answers[0].main, answers[1].main, answers[3].main);
+            document.getElementById('recommendation').innerHTML = recommendations.text;
+            document.getElementById('setupSteps').innerHTML = recommendations.steps;
+        }
+
+        function generateRecommendations(postType, goal, budgetType) {
+            let text = `<p><strong>Recommended Placements:</strong> Facebook, Instagram, Audience Network</p>`;
+            text += `<p><strong>Bid Strategy:</strong> ${budgetType === 'daily' ? 'Automatic bidding' : 'Cost cap bidding'}</p>`;
+            text += `<p><strong>Expected CTR:</strong> 1-3%</p>`;
+
+            const steps = `
+                <li>Go to <strong>Ads Manager</strong> → Click <strong>"Create"</strong></li>
+                <li>Select goal: <strong>"${goal}"</strong></li>
+                <li>Create new campaign with appropriate name</li>
+                <li>Configure Ad Set:
+                    <ul style="margin-left: 20px; margin-top: 8px;">
+                        <li>Budget: $${answers[3].budget || 50} (${budgetType})</li>
+                        <li>Target: Age ${answers[2].main || '18+'}, ${answers[2].location || 'Your region'}</li>
+                        <li>Interests: ${answers[2].interests || 'Relevant keywords'}</li>
+                    </ul>
+                </li>
+                <li>Create ad creative (image/video)</li>
+                <li>Add ad copy and CTA button</li>
+                <li>Review and publish</li>
+            `;
+
+            return { text, steps };
+        }
+
+        updateNavButtons();
+    </script>
+</body>
+</html>
