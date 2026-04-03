@@ -26,6 +26,8 @@
         .btn-option { padding: 12px 16px; border: 2px solid #ddd; border-radius: 8px; background: white; cursor: pointer; font-size: 14px; transition: all 0.3s; text-align: center; }
         .btn-option:hover { border-color: #1877f2; background: #f0f7ff; }
         .btn-option.selected { border-color: #1877f2; background: #1877f2; color: white; }
+        .btn-option.recommended { border-color: #31a24c; background: #f0fff3; }
+        .btn-option.recommended.selected { background: #31a24c; border-color: #31a24c; color: white; }
         .input-custom, .textarea-custom { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 14px; margin-top: 8px; }
         .input-custom:focus, .textarea-custom:focus { outline: none; border-color: #1877f2; }
         .textarea-custom { min-height: 100px; resize: vertical; font-family: inherit; }
@@ -35,13 +37,7 @@
         .btn-primary:hover { background: #0a66c2; }
         .btn-secondary { background: #e0e0e0; color: #333; }
         .btn-secondary:hover { background: #d0d0d0; }
-        .results { background: #f0f7ff; padding: 20px; border-radius: 8px; border-left: 4px solid #1877f2; margin-top: 20px; }
-        .results h3 { color: #1877f2; margin-bottom: 12px; }
-        .setup-steps { background: #fff3cd; padding: 20px; border-radius: 8px; border-left: 4px solid #ffc107; margin-top: 20px; }
-        .setup-steps h4 { color: #856404; margin-bottom: 10px; }
-        .setup-steps ol { margin-left: 20px; }
-
-        /* Upload styles */
+        
         .upload-area { border: 2px dashed #1877f2; border-radius: 8px; padding: 30px; text-align: center; background: #f0f7ff; margin: 15px 0; cursor: pointer; transition: all 0.3s; }
         .upload-area:hover { background: #e0eeff; border-color: #0a66c2; }
         .upload-area.dragging { background: #e0eeff; border-color: #0a66c2; }
@@ -53,7 +49,6 @@
         .preview-img { max-width: 100%; max-height: 300px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
         .preview-label { font-size: 12px; color: #666; margin-top: 8px; }
 
-        /* Expert advice styles */
         .advice-card { background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; margin-bottom: 15px; cursor: pointer; transition: all 0.3s; }
         .advice-card:hover { border-color: #1877f2; box-shadow: 0 2px 8px rgba(24, 119, 242, 0.15); }
         .advice-card.selected { border-color: #1877f2; background: #f0f7ff; }
@@ -61,6 +56,22 @@
         .advice-icon { font-size: 18px; }
         .advice-description { font-size: 13px; color: #666; line-height: 1.5; }
         .advice-bestfor { font-size: 12px; color: #1877f2; font-weight: 500; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e0e0e0; }
+
+        /* Recommendation banner */
+        .recommendation-banner { background: #f0fff3; border: 1px solid #31a24c; border-radius: 8px; padding: 15px; margin-bottom: 20px; }
+        .recommendation-banner h3 { color: #31a24c; font-size: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .recommendation-banner p { font-size: 13px; color: #333; margin-bottom: 8px; line-height: 1.5; }
+        .recommendation-banner ul { margin-left: 20px; font-size: 13px; color: #333; }
+        .recommendation-banner li { margin-bottom: 4px; }
+
+        /* Results styles */
+        .results { background: #f0f7ff; padding: 20px; border-radius: 8px; border-left: 4px solid #1877f2; margin-top: 20px; }
+        .results h3 { color: #1877f2; margin-bottom: 12px; }
+        .setup-steps { background: #fff3cd; padding: 20px; border-radius: 8px; border-left: 4px solid #ffc107; margin-top: 20px; }
+        .setup-steps h4 { color: #856404; margin-bottom: 10px; }
+        .setup-steps ol { margin-left: 20px; }
+
+        .badge { display: inline-block; background: #31a24c; color: white; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; margin-left: 5px; }
     </style>
 </head>
 <body>
@@ -94,12 +105,12 @@
                     <h2 style="margin-top: 30px;">What type of post are you promoting?</h2>
                     <div class="option-group">
                         <div class="btn-group">
-                            <button class="btn-option" onclick="selectOption(0, 'property-listing')">🏠 Property Listing</button>
-                            <button class="btn-option" onclick="selectOption(0, 'before-after')">✨ Before & After</button>
-                            <button class="btn-option" onclick="selectOption(0, 'project-showcase')">🏢 Project Showcase</button>
-                            <button class="btn-option" onclick="selectOption(0, 'virtual-tour')">🎥 Virtual Tour</button>
-                            <button class="btn-option" onclick="selectOption(0, 'testimonial')">⭐ Testimonial</button>
-                            <button class="btn-option" onclick="selectOption(0, 'other')">📝 Other</button>
+                            <button class="btn-option" onclick="selectPostType('property-listing')">🏠 Property Listing</button>
+                            <button class="btn-option" onclick="selectPostType('before-after')">✨ Before & After</button>
+                            <button class="btn-option" onclick="selectPostType('project-showcase')">🏢 Project Showcase</button>
+                            <button class="btn-option" onclick="selectPostType('virtual-tour')">🎥 Virtual Tour</button>
+                            <button class="btn-option" onclick="selectPostType('testimonial')">⭐ Testimonial</button>
+                            <button class="btn-option" onclick="selectPostType('other')">📝 Other</button>
                         </div>
                     </div>
                     <textarea class="textarea-custom" id="step0-custom" placeholder="Additional details (optional)..."></textarea>
@@ -107,60 +118,58 @@
 
                 <!-- Step 2: Campaign Goal with Expert Advice -->
                 <div class="step" id="step-1">
-                    <h2>What's your primary campaign goal? (Expert Selection Guide)</h2>
+                    <h2>What's your primary campaign goal?</h2>
+                    <div id="goalRecommendation"></div>
                     <div class="option-group">
-                        <div class="advice-card" onclick="selectAdvice(1, 'awareness')">
+                        <div class="advice-card" onclick="selectGoal('awareness')">
                             <div class="advice-title"><span class="advice-icon">👁️</span>Brand Awareness</div>
-                            <div class="advice-description">Get your property/project in front of as many potential buyers/renters as possible. Lower cost per impression.</div>
+                            <div class="advice-description">Get your property or company in front of as many people as possible. Lower cost per impression.</div>
                             <div class="advice-bestfor">✓ Best for: New developments, new agents, market penetration</div>
                         </div>
 
-                        <div class="advice-card" onclick="selectAdvice(1, 'traffic')">
+                        <div class="advice-card" onclick="selectGoal('traffic')">
                             <div class="advice-title"><span class="advice-icon">🔗</span>Website Traffic</div>
                             <div class="advice-description">Drive clicks to your website, property listing pages, or portfolio site. Optimized for click-through rate.</div>
                             <div class="advice-bestfor">✓ Best for: Driving to property pages, website portfolios, MLS listings</div>
                         </div>
 
-                        <div class="advice-card" onclick="selectAdvice(1, 'engagement')">
+                        <div class="advice-card" onclick="selectGoal('engagement')">
                             <div class="advice-title"><span class="advice-icon">💬</span>Engagement</div>
                             <div class="advice-description">Maximize likes, comments, shares on your posts. Build community and reach through social signals.</div>
                             <div class="advice-bestfor">✓ Best for: Building audience, community engagement, viral property showcases</div>
                         </div>
 
-                        <div class="advice-card" onclick="selectAdvice(1, 'leads')">
+                        <div class="advice-card" onclick="selectGoal('leads')">
                             <div class="advice-title"><span class="advice-icon">📋</span>Lead Generation</div>
                             <div class="advice-description">Collect contact info (email, phone) without users leaving Meta. Capture buyer/renter inquiries directly.</div>
                             <div class="advice-bestfor">✓ Best for: Lead capture, buyer inquiries, scheduling property tours</div>
                         </div>
 
-                        <div class="advice-card" onclick="selectAdvice(1, 'conversion')">
+                        <div class="advice-card" onclick="selectGoal('conversion')">
                             <div class="advice-title"><span class="advice-icon">📞</span>Conversions</div>
                             <div class="advice-description">Drive high-intent actions like scheduling tours, filling inquiry forms, or calling your office.</div>
                             <div class="advice-bestfor">✓ Best for: Tour bookings, qualified leads, direct conversions</div>
                         </div>
                     </div>
-                    <input type="text" class="input-custom" id="step1-custom" placeholder="Your specific goal (e.g., get 10 qualified leads, schedule 5 tours)...">
+                    <input type="text" class="input-custom" id="step1-custom" placeholder="Your specific goal (e.g., get 10 qualified leads)...">
                 </div>
 
                 <!-- Step 3: Target Audience -->
                 <div class="step" id="step-2">
                     <h2>Who is your target audience?</h2>
+                    <div id="audienceRecommendation"></div>
                     <div class="option-group">
-                        <label>Age range:</label>
-                        <div class="btn-group">
-                            <button class="btn-option" onclick="selectOption(2, '25-34')">25-34</button>
-                            <button class="btn-option" onclick="selectOption(2, '35-44')">35-44</button>
-                            <button class="btn-option" onclick="selectOption(2, '45-54')">45-54</button>
-                            <button class="btn-option" onclick="selectOption(2, '55+')">55+</button>
-                        </div>
+                        <label>Age range: <span class="badge">RECOMMENDED</span></label>
+                        <div class="btn-group" id="ageGroup"></div>
                     </div>
                     <input type="text" class="input-custom" id="step2-location" placeholder="Target location (city/region)...">
-                    <textarea class="textarea-custom" id="step2-interests" placeholder="Buyer profile: e.g., first-time homebuyers, luxury buyers, investors, renters..."></textarea>
+                    <textarea class="textarea-custom" id="step2-interests" placeholder="Buyer profile: e.g., first-time homebuyers, luxury buyers, investors..."></textarea>
                 </div>
 
                 <!-- Step 4: Budget & Timeline -->
                 <div class="step" id="step-3">
                     <h2>Budget & Timeline</h2>
+                    <div id="budgetRecommendation"></div>
                     <div class="option-group">
                         <label>Budget type:</label>
                         <div class="btn-group">
@@ -168,15 +177,10 @@
                             <button class="btn-option" onclick="selectOption(3, 'lifetime')">Lifetime</button>
                         </div>
                     </div>
-                    <input type="number" class="input-custom" id="step3-budget" placeholder="Budget amount (USD)...">
+                    <input type="number" class="input-custom" id="step3-budget" placeholder="Budget amount (USD)..." onchange="updateBudgetRecommendation()">
                     <div class="option-group">
-                        <label>Campaign duration:</label>
-                        <div class="btn-group">
-                            <button class="btn-option" onclick="selectOption(3, '1w')">1 Week</button>
-                            <button class="btn-option" onclick="selectOption(3, '2w')">2 Weeks</button>
-                            <button class="btn-option" onclick="selectOption(3, '1m')">1 Month</button>
-                            <button class="btn-option" onclick="selectOption(3, 'ongoing')">Ongoing</button>
-                        </div>
+                        <label>Campaign duration: <span class="badge">RECOMMENDED</span></label>
+                        <div class="btn-group" id="durationGroup"></div>
                     </div>
                 </div>
 
@@ -206,46 +210,46 @@
         let currentStep = 0;
         const answers = [{}, {}, {}, {}, {}];
 
-        const adviceDetails = {
-            awareness: {
-                title: 'Brand Awareness',
-                description: 'Get your property or company in front of as many people as possible.',
-                uses: ['New developments or projects', 'New agents entering market', 'Expanding to new neighborhoods', 'Building brand recognition'],
-                pricing: 'Lowest cost-per-impression (CPM)',
-                expectation: 'High reach, builds brand visibility',
-                tips: ['Use attractive property photos', 'Highlight unique features', 'Target broader demographics initially']
+        const recommendations = {
+            'property-listing': {
+                bestGoals: ['leads', 'conversion', 'traffic'],
+                idealGoal: 'leads',
+                audience: { age: '35-54', interests: 'First-time homebuyers, real estate investors, luxury buyers' },
+                budget: { min: 500, max: 2000, recommended: 1000 },
+                duration: '2-4 weeks',
+                tips: 'Property listings perform best with lead generation to capture buyer intent directly.'
             },
-            traffic: {
-                title: 'Website Traffic',
-                description: 'Drive clicks to your website, property listings, or portfolio.',
-                uses: ['Property listing pages', 'Website/portfolio traffic', 'MLS listing promotion', 'Virtual tour links'],
-                pricing: 'Cost-per-click (CPC) model',
-                expectation: 'Moderate reach focused on clicks',
-                tips: ['Link to dedicated property pages', 'Use clear CTAs (View Property, Learn More)', 'Ensure mobile-friendly landing pages']
+            'before-after': {
+                bestGoals: ['engagement', 'awareness', 'traffic'],
+                idealGoal: 'engagement',
+                audience: { age: '30-54', interests: 'Home improvement, renovations, interior design, construction' },
+                budget: { min: 300, max: 1500, recommended: 700 },
+                duration: '1-2 weeks',
+                tips: 'Before & after content drives high engagement and organic reach.'
             },
-            engagement: {
-                title: 'Engagement',
-                description: 'Boost likes, comments, shares on your property posts. Build community.',
-                uses: ['Community building', 'Viral property showcases', 'Before & after projects', 'Team building'],
-                pricing: 'Cost-per-engagement model',
-                expectation: 'Strong social signals improve organic reach',
-                tips: ['Ask questions in captions', 'Use video/reels', 'Respond to all comments immediately']
+            'project-showcase': {
+                bestGoals: ['awareness', 'engagement', 'traffic'],
+                idealGoal: 'awareness',
+                audience: { age: '25-55', interests: 'Commercial real estate, construction, business owners' },
+                budget: { min: 400, max: 2000, recommended: 1200 },
+                duration: '2-4 weeks',
+                tips: 'Showcase projects to build credibility and attract more business inquiries.'
             },
-            leads: {
-                title: 'Lead Generation',
-                description: 'Collect buyer/renter contact info without them leaving Meta.',
-                uses: ['Buyer lead capture', 'Tour scheduling', 'Inquiry forms', 'Newsletter signups'],
-                pricing: 'Cost-per-lead varies',
-                expectation: 'Quality leads in your CRM',
-                tips: ['Keep forms short (3-5 fields)', 'Offer instant forms on Meta', 'Follow up within 24 hours']
+            'virtual-tour': {
+                bestGoals: ['traffic', 'leads', 'conversion'],
+                idealGoal: 'traffic',
+                audience: { age: '30-55', interests: 'Homebuyers, remote viewers, serious buyers' },
+                budget: { min: 600, max: 2500, recommended: 1500 },
+                duration: '3-4 weeks',
+                tips: 'Virtual tours require longer campaigns to reach interested buyers.'
             },
-            conversion: {
-                title: 'Conversions/High-Intent Actions',
-                description: 'Drive tour bookings, inquiry submissions, calls, or other direct actions.',
-                uses: ['Schedule property tours', 'Submit inquiry forms', 'Call button clicks', 'Appointment bookings'],
-                pricing: 'Cost-per-conversion tracking',
-                expectation: 'Direct, measurable results',
-                tips: ['Add click-to-call buttons', 'Use retargeting for warm leads', 'A/B test different properties']
+            'testimonial': {
+                bestGoals: ['engagement', 'awareness', 'leads'],
+                idealGoal: 'engagement',
+                audience: { age: '25-65', interests: 'Homebuyers, property investors, construction clients' },
+                budget: { min: 200, max: 1000, recommended: 500 },
+                duration: '1-2 weeks',
+                tips: 'Testimonials build trust and drive engagement quickly.'
             }
         };
 
@@ -259,15 +263,26 @@
                 const isVideo = file.type.startsWith('video/');
                 
                 if (isVideo) {
-                    container.innerHTML = `<video class="preview-img" controls><source src="${event.target.result}" type="${file.type}"></video><div class="preview-label">Reel/Video uploaded: ${file.name}</div>`;
+                    container.innerHTML = `<video class="preview-img" controls><source src="${event.target.result}" type="${file.type}"></video><div class="preview-label">Reel/Video: ${file.name}</div>`;
                 } else {
-                    container.innerHTML = `<img class="preview-img" src="${event.target.result}"><div class="preview-label">Image uploaded: ${file.name}</div>`;
+                    container.innerHTML = `<img class="preview-img" src="${event.target.result}"><div class="preview-label">Image: ${file.name}</div>`;
                 }
-                
-                answers[0].file = file;
-                answers[0].preview = event.target.result;
             };
             reader.readAsDataURL(file);
+        }
+
+        function selectPostType(type) {
+            answers[0].main = type;
+            document.querySelectorAll('#step-0 .btn-option').forEach(btn => btn.classList.remove('selected'));
+            event.target.classList.add('selected');
+            updateGoalRecommendation();
+        }
+
+        function selectGoal(goal) {
+            answers[1].main = goal;
+            document.querySelectorAll('#step-1 .advice-card').forEach(card => card.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            updateAudienceRecommendation();
         }
 
         function selectOption(step, value) {
@@ -276,10 +291,94 @@
             event.target.classList.add('selected');
         }
 
-        function selectAdvice(step, value) {
-            answers[step].main = value;
-            document.querySelectorAll(`#step-${step} .advice-card`).forEach(card => card.classList.remove('selected'));
-            event.currentTarget.classList.add('selected');
+        function updateGoalRecommendation() {
+            const postType = answers[0].main;
+            if (!postType) return;
+
+            const rec = recommendations[postType];
+            let html = `<div class="recommendation-banner">
+                <h3>💡 Recommended Goal for ${postType.replace('-', ' ')}</h3>
+                <p><strong>Best choice:</strong> ${rec.idealGoal.charAt(0).toUpperCase() + rec.idealGoal.slice(1)}</p>
+                <p>${rec.tips}</p>
+            </div>`;
+            
+            document.getElementById('goalRecommendation').innerHTML = html;
+
+            // Highlight recommended goal
+            setTimeout(() => {
+                const cards = document.querySelectorAll('#step-1 .advice-card');
+                const idealIndex = rec.bestGoals[0];
+                cards.forEach((card, idx) => {
+                    card.classList.remove('recommended');
+                    if (card.querySelector('.advice-title').textContent.toLowerCase().includes(idealIndex)) {
+                        card.classList.add('recommended');
+                    }
+                });
+            }, 10);
+        }
+
+        function updateAudienceRecommendation() {
+            const postType = answers[0].main;
+            const goal = answers[1].main;
+            
+            if (!postType || !goal) return;
+
+            const rec = recommendations[postType];
+            let html = `<div class="recommendation-banner">
+                <h3>👥 Recommended Audience for this Campaign</h3>
+                <p><strong>Age Range:</strong> ${rec.audience.age}</p>
+                <p><strong>Interests:</strong> ${rec.audience.interests}</p>
+                <p><strong>Budget Range:</strong> $${rec.budget.min}-$${rec.budget.max}/month (Suggested: $${rec.budget.recommended})</p>
+                <p><strong>Duration:</strong> ${rec.duration}</p>
+            </div>`;
+
+            document.getElementById('audienceRecommendation').innerHTML = html;
+
+            // Create age buttons
+            const ageGroup = document.getElementById('ageGroup');
+            const ageOptions = rec.audience.age.split('-');
+            const ages = ['18-24', '25-34', '35-44', '45-54', '55+'];
+            
+            ageGroup.innerHTML = ages.map(age => {
+                let isRecommended = age === rec.audience.age || 
+                                   (rec.audience.age.includes('-') && age >= ageOptions[0] && age <= ageOptions[1]);
+                return `<button class="btn-option ${isRecommended ? 'recommended' : ''}" onclick="selectOption(2, '${age}')">${age}</button>`;
+            }).join('');
+
+            // Set default interests
+            document.getElementById('step2-interests').placeholder = `Suggested: ${rec.audience.interests}`;
+
+            updateBudgetRecommendation();
+        }
+
+        function updateBudgetRecommendation() {
+            const postType = answers[0].main;
+            if (!postType) return;
+
+            const rec = recommendations[postType];
+            const userBudget = document.getElementById('step3-budget').value || rec.budget.recommended;
+
+            let html = `<div class="recommendation-banner">
+                <h3>💰 Budget Recommendation</h3>
+                <p><strong>Recommended Range:</strong> $${rec.budget.min}-$${rec.budget.max}/month</p>
+                <p><strong>Suggested Amount:</strong> $${rec.budget.recommended}/month for optimal results</p>
+                <p><strong>Your Input:</strong> $${userBudget}</p>
+                <p><strong>Duration:</strong> ${rec.duration} minimum</p>
+                <p style="margin-top: 10px; font-size: 12px; color: #666;">💡 Real estate campaigns typically need 2-4 weeks to warm up the audience and optimize delivery.</p>
+            </div>`;
+
+            document.getElementById('budgetRecommendation').innerHTML = html;
+
+            // Create duration buttons
+            const durationGroup = document.getElementById('durationGroup');
+            const durations = ['1w', '2w', '1m', 'ongoing'];
+            const durationLabels = ['1 Week', '2 Weeks', '1 Month', 'Ongoing'];
+            const recommendedDuration = rec.duration.includes('2-4') ? '1m' : rec.duration.includes('1-2') ? '2w' : '1m';
+            
+            durationGroup.innerHTML = durations.map((dur, idx) => {
+                let isRecommended = dur === recommendedDuration || (recommendedDuration === '1m' && dur === '1m');
+                return `<button class="btn-option ${isRecommended ? 'recommended' : ''}" onclick="selectOption(3, '${dur}')">${durationLabels[idx]}</button>`;
+            }).join('');
         }
 
         function nextStep() {
@@ -343,7 +442,7 @@
 
             const summaryHtml = `
                 <p><strong>Post Type:</strong> ${postTypeMap[postType] || postType}</p>
-                <p><strong>Goal:</strong> ${goal}</p>
+                <p><strong>Goal:</strong> ${goal.charAt(0).toUpperCase() + goal.slice(1)}</p>
                 <p><strong>Age Range:</strong> ${age}</p>
                 <p><strong>Target Location:</strong> ${location}</p>
                 <p><strong>Buyer Profile:</strong> ${interests}</p>
@@ -351,34 +450,34 @@
             `;
             document.getElementById('summary').innerHTML = summaryHtml;
 
-            const recommendations = generateRecommendations(answers[0].main, answers[1].main, answers[3].main);
+            const recommendations = generateFinalRecommendations(answers[0].main, answers[1].main, answers[3].main);
             document.getElementById('recommendation').innerHTML = recommendations.text;
             document.getElementById('setupSteps').innerHTML = recommendations.steps;
         }
 
-        function generateRecommendations(postType, goal, budgetType) {
-            let text = `<p><strong>Recommended Placements:</strong> Facebook, Instagram, Audience Network (max reach)</p>`;
-            text += `<p><strong>Bid Strategy:</strong> ${budgetType === 'daily' ? 'Automatic bidding (recommended)' : 'Cost cap bidding'}</p>`;
-            text += `<p><strong>Expected Performance:</strong> For real estate, expect 1-3% CTR, leads cost $5-$50 depending on market</p>`;
+        function generateFinalRecommendations(postType, goal, budgetType) {
+            let text = `<p><strong>Recommended Placements:</strong> Facebook, Instagram, Audience Network</p>`;
+            text += `<p><strong>Bid Strategy:</strong> ${budgetType === 'daily' ? 'Automatic bidding (recommended for beginners)' : 'Cost cap bidding'}</p>`;
+            text += `<p><strong>Expected Performance:</strong> 1-3% CTR, leads cost $5-$50 depending on market</p>`;
 
             const steps = `
                 <li>Go to <strong>Ads Manager</strong> → Click <strong>"Create"</strong></li>
                 <li>Select campaign objective: <strong>"${goal}"</strong></li>
-                <li>Create new campaign with name (e.g., "Property Name - Campaign")</li>
+                <li>Create new campaign with clear name (e.g., "Property Address - ${goal}")</li>
                 <li>Configure Ad Set:
                     <ul style="margin-left: 20px; margin-top: 8px;">
-                        <li>Budget: $${answers[3].budget || 50} (${budgetType})</li>
-                        <li>Duration: Select your campaign timeline</li>
+                        <li>Budget: $${answers[3].budget || 50}/month (${budgetType})</li>
+                        <li>Duration: Select recommended timeframe</li>
                         <li>Target: Age ${answers[2].main || '25+'}, Location: ${answers[2].location || 'Your market'}</li>
-                        <li>Interests: ${answers[2].interests || 'Homebuyers, investors, renters'}</li>
-                        <li>Placements: All platforms (Facebook, Instagram, Audience Network)</li>
+                        <li>Interests: ${answers[2].interests || 'Homebuyers, investors'}</li>
+                        <li>Placements: All (Facebook, Instagram, Audience Network)</li>
                     </ul>
                 </li>
-                <li>Upload your creative (property photo or reel)</li>
-                <li>Write compelling ad copy with clear benefits</li>
+                <li>Upload your creative (property photo/reel)</li>
+                <li>Write compelling ad copy with clear value proposition</li>
                 <li>Add CTA button (Schedule Tour, Learn More, Contact Us, Call Now)</li>
-                <li>Add your website URL or lead form destination</li>
-                <li>Review and publish campaign</li>
+                <li>Set tracking pixel or lead form destination</li>
+                <li>Review and publish</li>
             `;
 
             return { text, steps };
